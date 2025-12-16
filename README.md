@@ -36,6 +36,12 @@ All content is sourced directly from official documentation, research papers, an
 6. **[Tools and Pipelines](06-tools-and-pipelines/README.md)** - Practical implementations
 7. **[Unsloth-Specific](07-unsloth-specific/README.md)** - Unsloth requirements and optimizations
 8. **[Evaluation](08-evaluation/README.md)** - Quality metrics and validation
+9. **[Production Engineering](09-production-engineering/README.md)** - Error handling, concurrency, dependencies
+
+### Visual & Automation Resources
+
+- **[Visual Architecture Guide](VISUAL-ARCHITECTURE.md)** - Mermaid diagrams and flowcharts
+- **[Kestra Workflows](workflows/)** - Ready-to-use automation pipelines
 
 📚 **[Complete Source References](references/SOURCES.md)** - All original documentation links
 
@@ -101,6 +107,7 @@ All content is sourced directly from official documentation, research papers, an
 fine-tuning-dataset-manual/
 ├── MANUAL.md                 # Main entry point with full table of contents
 ├── README.md                 # This file
+├── VISUAL-ARCHITECTURE.md    # Mermaid diagrams and visual guides
 ├── LICENSE                   # MIT License
 ├── 01-introduction/          # Overview and getting started
 ├── 02-dataset-design/        # Core principles and structures
@@ -110,6 +117,10 @@ fine-tuning-dataset-manual/
 ├── 06-tools-and-pipelines/   # Implementation guides
 ├── 07-unsloth-specific/      # Unsloth requirements
 ├── 08-evaluation/            # Quality metrics and validation
+├── 09-production-engineering/# Error handling, state, concurrency
+├── workflows/                # Kestra automation workflows
+│   ├── README.md             # Workflow documentation
+│   └── dataset-pipeline.yaml # Main processing pipeline
 └── references/               # Complete source attribution
     └── SOURCES.md
 ```

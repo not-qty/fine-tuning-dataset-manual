@@ -1,0 +1,813 @@
+# Kestra Workflow: LLM Fine-Tuning Dataset Pipeline
+# Complete automation for dataset preparation, validation, and publishing
+
+id: llm-dataset-pipeline
+namespace: community.llm.datasets
+revision: 1
+
+description: |
+  End-to-end dataset engineering pipeline for LLM fine-tuning.
+  Implements best practices from HuggingFace, OpenAI, Anthropic, EleutherAI, and Unsloth.
+
+  Pipeline Stages:
+  1. Ingestion - Load raw data from various sources
+  2. Validation - Format and schema validation
+  3. Processing - Cleaning, filtering, deduplication
+  4. Formatting - Apply model-specific templates
+  5. Evaluation - Quality metrics and statistics
+  6. Publishing - Output to HuggingFace Hub or storage
+
+labels:
+  team: ml-platform
+  type: data-pipeline
+  domain: llm-fine-tuning
+
+inputs:
+  - id: source_type
+    type: SELECT
+    required: true
+    description: Source of raw data
+    defaults: local
+    values:
+      - local
+      - huggingface_hub
+      - s3
+      - gcs
+
+  - id: source_path
+    type: STRING
+    required: true
+    description: Path or dataset name (e.g., "data/raw.jsonl" or "username/dataset")
+
+  - id: output_format
+    type: SELECT
+    required: true
+    description: Target format for fine-tuning
+    defaults: chatml
+    values:
+      - chatml
+      - sharegpt
+      - alpaca
+      - unsloth
+
+  - id: target_model
+    type: SELECT
+    required: true
+    description: Target model for template application
+    defaults: llama3
+    values:
+      - llama3
+      - mistral
+      - phi
+      - gemma
+      - qwen
+      - custom
+
+  - id: max_tokens
+    type: INT
+    required: false
+    description: Maximum tokens per example
+    defaults: 4096
+
+  - id: min_examples
+    type: INT
+    required: false
+    description: Minimum dataset size (fails if below)
+    defaults: 100
+
+  - id: quality_threshold
+    type: FLOAT
+    required: false
+    description: Minimum quality score (0-1)
+    defaults: 0.7
+
+  - id: enable_dedup
+    type: BOOLEAN
+    required: false
+    description: Enable MinHash deduplication
+    defaults: true
+
+  - id: dedup_threshold
+    type: FLOAT
+    required: false
+    description: Similarity threshold for deduplication
+    defaults: 0.8
+
+  - id: publish_to_hub
+    type: BOOLEAN
+    required: false
+    description: Publish to HuggingFace Hub
+    defaults: false
+
+  - id: hub_repo_name
+    type: STRING
+    required: false
+    description: HuggingFace Hub repository name
+
+variables:
+  work_dir: "{{ outputs.setup.outputFiles['work_dir'] }}"
+  python_image: "python:3.10-slim"
+  gpu_image: "nvidia/cuda:12.1-runtime-ubuntu22.04"
+
+tasks:
+  # ============================================
+  # Stage 1: Setup and Initialization
+  # ============================================
+  - id: setup
+    type: io.kestra.plugin.scripts.python.Script
+    description: Initialize pipeline environment and validate inputs
+    containerImage: "{{ vars.python_image }}"
+    script: |
+      import os
+      import json
+      from datetime import datetime
+      from pathlib import Path
+
+      # Create working directory
+      run_id = "{{ execution.id }}"
+      work_dir = f"/tmp/dataset_pipeline_{run_id}"
+      Path(work_dir).mkdir(parents=True, exist_ok=True)
+
+      # Create subdirectories
+      for subdir in ["raw", "validated", "processed", "formatted", "output", "logs"]:
+          Path(f"{work_dir}/{subdir}").mkdir(exist_ok=True)
+
+      # Initialize pipeline state
+      state = {
+          "run_id": run_id,
+          "started_at": datetime.now().isoformat(),
+          "source_type": "{{ inputs.source_type }}",
+          "source_path": "{{ inputs.source_path }}",
+          "output_format": "{{ inputs.output_format }}",
+          "target_model": "{{ inputs.target_model }}",
+          "stages_completed": [],
+          "metrics": {}
+      }
+
+      with open(f"{work_dir}/pipeline_state.json", "w") as f:
+          json.dump(state, f, indent=2)
+
+      print(f"work_dir={work_dir}")
+    outputFiles:
+      - "work_dir"
+
+  # ============================================
+  # Stage 2: Data Ingestion
+  # ============================================
+  - id: ingest
+    type: io.kestra.plugin.core.flow.Switch
+    description: Load data from configured source
+    dependsOn:
+      - setup
+    value: "{{ inputs.source_type }}"
+    cases:
+      local:
+        - id: ingest_local
+          type: io.kestra.plugin.scripts.python.Script
+          containerImage: "{{ vars.python_image }}"
+          script: |
+            import shutil
+            from pathlib import Path
+
+            source = "{{ inputs.source_path }}"
+            dest = "{{ vars.work_dir }}/raw/input.jsonl"
+
+            shutil.copy(source, dest)
+
+            # Count records
+            with open(dest, 'r') as f:
+                count = sum(1 for line in f if line.strip())
+
+            print(f"Loaded {count} records from local file")
+            print(f"record_count={count}")
+
+      huggingface_hub:
+        - id: ingest_hf
+          type: io.kestra.plugin.scripts.python.Script
+          containerImage: "{{ vars.python_image }}"
+          beforeCommands:
+            - pip install datasets huggingface_hub
+          script: |
+            from datasets import load_dataset
+            import json
+
+            dataset = load_dataset("{{ inputs.source_path }}", split="train")
+            output_path = "{{ vars.work_dir }}/raw/input.jsonl"
+
+            with open(output_path, 'w') as f:
+                for example in dataset:
+                    f.write(json.dumps(example) + '\n')
+
+            print(f"Loaded {len(dataset)} records from HuggingFace Hub")
+            print(f"record_count={len(dataset)}")
+
+      s3:
+        - id: ingest_s3
+          type: io.kestra.plugin.aws.s3.Download
+          from: "{{ inputs.source_path }}"
+          to: "{{ vars.work_dir }}/raw/input.jsonl"
+
+      gcs:
+        - id: ingest_gcs
+          type: io.kestra.plugin.gcp.gcs.Download
+          from: "{{ inputs.source_path }}"
+          to: "{{ vars.work_dir }}/raw/input.jsonl"
+
+    defaults:
+      - id: ingest_default
+        type: io.kestra.plugin.core.log.Log
+        message: "Unknown source type: {{ inputs.source_type }}"
+        level: ERROR
+
+  # ============================================
+  # Stage 3: Format Validation
+  # ============================================
+  - id: validate_format
+    type: io.kestra.plugin.scripts.python.Script
+    description: Validate JSON structure and required fields
+    dependsOn:
+      - ingest
+    containerImage: "{{ vars.python_image }}"
+    script: |
+      import json
+      from pathlib import Path
+
+      input_path = "{{ vars.work_dir }}/raw/input.jsonl"
+      valid_path = "{{ vars.work_dir }}/validated/valid.jsonl"
+      invalid_path = "{{ vars.work_dir }}/validated/invalid.jsonl"
+
+      valid_records = []
+      invalid_records = []
+      errors = {}
+
+      with open(input_path, 'r') as f:
+          for line_num, line in enumerate(f, 1):
+              line = line.strip()
+              if not line:
+                  continue
+
+              try:
+                  record = json.loads(line)
+
+                  # Check for messages field (ChatML) or instruction/output (Alpaca)
+                  if "messages" in record:
+                      # Validate messages structure
+                      messages = record["messages"]
+                      if not isinstance(messages, list):
+                          raise ValueError("messages must be a list")
+                      if len(messages) == 0:
+                          raise ValueError("messages cannot be empty")
+
+                      for msg in messages:
+                          if "role" not in msg or "content" not in msg:
+                              raise ValueError("Each message must have role and content")
+
+                      valid_records.append(record)
+
+                  elif "instruction" in record and "output" in record:
+                      # Alpaca format - convert to messages
+                      converted = {
+                          "messages": [
+                              {"role": "user", "content": record["instruction"]},
+                              {"role": "assistant", "content": record["output"]}
+                          ]
+                      }
+                      if "input" in record and record["input"]:
+                          converted["messages"][0]["content"] += f"\n\n{record['input']}"
+
+                      valid_records.append(converted)
+
+                  else:
+                      raise ValueError("Unknown format: missing messages or instruction/output")
+
+              except json.JSONDecodeError as e:
+                  error_type = "json_decode_error"
+                  errors[error_type] = errors.get(error_type, 0) + 1
+                  invalid_records.append({"line": line_num, "error": str(e), "content": line[:100]})
+
+              except ValueError as e:
+                  error_type = str(e)
+                  errors[error_type] = errors.get(error_type, 0) + 1
+                  invalid_records.append({"line": line_num, "error": str(e)})
+
+      # Save results
+      with open(valid_path, 'w') as f:
+          for record in valid_records:
+              f.write(json.dumps(record) + '\n')
+
+      with open(invalid_path, 'w') as f:
+          for record in invalid_records:
+              f.write(json.dumps(record) + '\n')
+
+      # Report
+      total = len(valid_records) + len(invalid_records)
+      print(f"Validation complete:")
+      print(f"  Valid: {len(valid_records)}/{total} ({len(valid_records)/total*100:.1f}%)")
+      print(f"  Invalid: {len(invalid_records)}/{total}")
+
+      if errors:
+          print(f"  Errors by type: {errors}")
+
+      print(f"valid_count={len(valid_records)}")
+      print(f"invalid_count={len(invalid_records)}")
+
+      # Fail if below minimum
+      if len(valid_records) < {{ inputs.min_examples }}:
+          raise ValueError(f"Dataset has {len(valid_records)} valid records, minimum is {{ inputs.min_examples }}")
+
+  # ============================================
+  # Stage 4: Quality Filtering
+  # ============================================
+  - id: quality_filter
+    type: io.kestra.plugin.scripts.python.Script
+    description: Apply quality filters (length, content, language)
+    dependsOn:
+      - validate_format
+    containerImage: "{{ vars.python_image }}"
+    beforeCommands:
+      - pip install transformers
+    script: |
+      import json
+      from transformers import AutoTokenizer
+
+      tokenizer = AutoTokenizer.from_pretrained("gpt2")  # Universal tokenizer for counting
+      max_tokens = {{ inputs.max_tokens }}
+      min_tokens = 10
+
+      input_path = "{{ vars.work_dir }}/validated/valid.jsonl"
+      output_path = "{{ vars.work_dir }}/processed/filtered.jsonl"
+
+      filtered = []
+      removed = {"too_short": 0, "too_long": 0, "empty_content": 0}
+
+      with open(input_path, 'r') as f:
+          for line in f:
+              record = json.loads(line.strip())
+
+              # Concatenate all content for analysis
+              full_text = " ".join(
+                  msg["content"] for msg in record["messages"]
+                  if msg.get("content")
+              )
+
+              # Check for empty content
+              if not full_text.strip():
+                  removed["empty_content"] += 1
+                  continue
+
+              # Token count
+              tokens = tokenizer.encode(full_text)
+
+              if len(tokens) < min_tokens:
+                  removed["too_short"] += 1
+                  continue
+
+              if len(tokens) > max_tokens:
+                  removed["too_long"] += 1
+                  continue
+
+              # Add token count metadata
+              record["_token_count"] = len(tokens)
+              filtered.append(record)
+
+      with open(output_path, 'w') as f:
+          for record in filtered:
+              f.write(json.dumps(record) + '\n')
+
+      print(f"Quality filtering complete:")
+      print(f"  Retained: {len(filtered)}")
+      print(f"  Removed: {sum(removed.values())}")
+      for reason, count in removed.items():
+          if count > 0:
+              print(f"    - {reason}: {count}")
+
+      print(f"filtered_count={len(filtered)}")
+
+  # ============================================
+  # Stage 5: Deduplication
+  # ============================================
+  - id: deduplicate
+    type: io.kestra.plugin.core.flow.If
+    description: Deduplicate using MinHash LSH (if enabled)
+    dependsOn:
+      - quality_filter
+    condition: "{{ inputs.enable_dedup }}"
+    then:
+      - id: dedup_minhash
+        type: io.kestra.plugin.scripts.python.Script
+        containerImage: "{{ vars.python_image }}"
+        beforeCommands:
+          - pip install datasketch
+        script: |
+          import json
+          from datasketch import MinHash, MinHashLSH
+
+          threshold = {{ inputs.dedup_threshold }}
+          num_perm = 128
+
+          input_path = "{{ vars.work_dir }}/processed/filtered.jsonl"
+          output_path = "{{ vars.work_dir }}/processed/deduped.jsonl"
+
+          # Build LSH index
+          lsh = MinHashLSH(threshold=threshold, num_perm=num_perm)
+          records = []
+          unique_indices = []
+
+          with open(input_path, 'r') as f:
+              for i, line in enumerate(f):
+                  record = json.loads(line.strip())
+                  records.append(record)
+
+                  # Create MinHash from content
+                  full_text = " ".join(
+                      msg["content"] for msg in record["messages"]
+                      if msg.get("content")
+                  )
+
+                  mh = MinHash(num_perm=num_perm)
+                  for word in full_text.split():
+                      mh.update(word.encode('utf-8'))
+
+                  # Check for duplicates
+                  if not lsh.query(mh):
+                      lsh.insert(f"doc_{i}", mh)
+                      unique_indices.append(i)
+
+          # Save unique records
+          with open(output_path, 'w') as f:
+              for i in unique_indices:
+                  f.write(json.dumps(records[i]) + '\n')
+
+          duplicates_removed = len(records) - len(unique_indices)
+          print(f"Deduplication complete:")
+          print(f"  Input: {len(records)}")
+          print(f"  Unique: {len(unique_indices)}")
+          print(f"  Duplicates removed: {duplicates_removed}")
+
+          print(f"unique_count={len(unique_indices)}")
+          print(f"duplicates_removed={duplicates_removed}")
+
+    else:
+      - id: skip_dedup
+        type: io.kestra.plugin.scripts.shell.Commands
+        description: Skip deduplication, just copy file
+        commands:
+          - cp "{{ vars.work_dir }}/processed/filtered.jsonl" "{{ vars.work_dir }}/processed/deduped.jsonl"
+
+  # ============================================
+  # Stage 6: Format Application
+  # ============================================
+  - id: apply_format
+    type: io.kestra.plugin.scripts.python.Script
+    description: Apply model-specific chat template
+    dependsOn:
+      - deduplicate
+    containerImage: "{{ vars.python_image }}"
+    beforeCommands:
+      - pip install transformers
+    script: |
+      import json
+      from transformers import AutoTokenizer
+
+      output_format = "{{ inputs.output_format }}"
+      target_model = "{{ inputs.target_model }}"
+
+      # Model to tokenizer mapping
+      model_map = {
+          "llama3": "meta-llama/Llama-3.1-8B-Instruct",
+          "mistral": "mistralai/Mistral-7B-Instruct-v0.2",
+          "phi": "microsoft/phi-2",
+          "gemma": "google/gemma-7b-it",
+          "qwen": "Qwen/Qwen2-7B-Instruct"
+      }
+
+      tokenizer_name = model_map.get(target_model, "meta-llama/Llama-3.1-8B-Instruct")
+
+      try:
+          tokenizer = AutoTokenizer.from_pretrained(tokenizer_name, trust_remote_code=True)
+      except Exception as e:
+          print(f"Warning: Could not load {tokenizer_name}, using default")
+          tokenizer = AutoTokenizer.from_pretrained("gpt2")
+
+      input_path = "{{ vars.work_dir }}/processed/deduped.jsonl"
+      output_path = "{{ vars.work_dir }}/formatted/dataset.jsonl"
+
+      formatted = []
+
+      with open(input_path, 'r') as f:
+          for line in f:
+              record = json.loads(line.strip())
+              messages = record["messages"]
+
+              if output_format == "chatml":
+                  # Apply chat template if available
+                  try:
+                      text = tokenizer.apply_chat_template(
+                          messages,
+                          tokenize=False,
+                          add_generation_prompt=False
+                      )
+                  except Exception:
+                      # Fallback: manual ChatML
+                      parts = []
+                      for msg in messages:
+                          parts.append(f"<|im_start|>{msg['role']}\n{msg['content']}<|im_end|>")
+                      text = "\n".join(parts)
+
+                  formatted.append({"text": text})
+
+              elif output_format == "sharegpt":
+                  # ShareGPT format
+                  conversations = []
+                  for msg in messages:
+                      from_val = "human" if msg["role"] == "user" else "gpt"
+                      if msg["role"] == "system":
+                          from_val = "system"
+                      conversations.append({"from": from_val, "value": msg["content"]})
+
+                  formatted.append({"conversations": conversations})
+
+              elif output_format == "alpaca":
+                  # Alpaca format (assumes 2-turn: user + assistant)
+                  instruction = ""
+                  output = ""
+                  for msg in messages:
+                      if msg["role"] == "user":
+                          instruction = msg["content"]
+                      elif msg["role"] == "assistant":
+                          output = msg["content"]
+
+                  formatted.append({
+                      "instruction": instruction,
+                      "input": "",
+                      "output": output
+                  })
+
+              elif output_format == "unsloth":
+                  # Unsloth with placeholders
+                  text = tokenizer.apply_chat_template(
+                      messages,
+                      tokenize=False,
+                      add_generation_prompt=False
+                  ) if hasattr(tokenizer, 'apply_chat_template') else str(messages)
+
+                  formatted.append({"text": text})
+
+      with open(output_path, 'w') as f:
+          for record in formatted:
+              f.write(json.dumps(record) + '\n')
+
+      print(f"Formatting complete:")
+      print(f"  Format: {output_format}")
+      print(f"  Model: {target_model}")
+      print(f"  Records: {len(formatted)}")
+
+      print(f"formatted_count={len(formatted)}")
+
+  # ============================================
+  # Stage 7: Evaluation and Statistics
+  # ============================================
+  - id: evaluate
+    type: io.kestra.plugin.scripts.python.Script
+    description: Compute dataset statistics and quality metrics
+    dependsOn:
+      - apply_format
+    containerImage: "{{ vars.python_image }}"
+    beforeCommands:
+      - pip install transformers numpy
+    script: |
+      import json
+      import numpy as np
+      from collections import Counter
+      from transformers import AutoTokenizer
+
+      tokenizer = AutoTokenizer.from_pretrained("gpt2")
+
+      input_path = "{{ vars.work_dir }}/formatted/dataset.jsonl"
+      stats_path = "{{ vars.work_dir }}/output/statistics.json"
+
+      records = []
+      token_counts = []
+      char_counts = []
+
+      with open(input_path, 'r') as f:
+          for line in f:
+              record = json.loads(line.strip())
+              records.append(record)
+
+              # Get text content
+              if "text" in record:
+                  text = record["text"]
+              elif "conversations" in record:
+                  text = " ".join(c["value"] for c in record["conversations"])
+              else:
+                  text = json.dumps(record)
+
+              token_counts.append(len(tokenizer.encode(text)))
+              char_counts.append(len(text))
+
+      # Compute statistics
+      stats = {
+          "total_records": len(records),
+          "token_statistics": {
+              "mean": float(np.mean(token_counts)),
+              "median": float(np.median(token_counts)),
+              "std": float(np.std(token_counts)),
+              "min": int(np.min(token_counts)),
+              "max": int(np.max(token_counts)),
+              "total": int(np.sum(token_counts)),
+              "p25": float(np.percentile(token_counts, 25)),
+              "p75": float(np.percentile(token_counts, 75)),
+              "p90": float(np.percentile(token_counts, 90)),
+              "p99": float(np.percentile(token_counts, 99))
+          },
+          "character_statistics": {
+              "mean": float(np.mean(char_counts)),
+              "median": float(np.median(char_counts)),
+              "total": int(np.sum(char_counts))
+          },
+          "format": "{{ inputs.output_format }}",
+          "target_model": "{{ inputs.target_model }}",
+          "quality_threshold_met": len(records) >= {{ inputs.min_examples }}
+      }
+
+      # Estimate training cost (rough OpenAI estimate)
+      total_tokens = stats["token_statistics"]["total"]
+      estimated_cost_gpt35 = (total_tokens / 1000) * 0.008  # $0.008/1K tokens
+      estimated_cost_gpt4 = (total_tokens / 1000) * 0.03    # $0.03/1K tokens
+      stats["cost_estimates"] = {
+          "gpt35_turbo_fine_tune": f"${estimated_cost_gpt35:.2f}",
+          "gpt4_fine_tune": f"${estimated_cost_gpt4:.2f}",
+          "note": "Estimates based on OpenAI pricing, actual costs may vary"
+      }
+
+      with open(stats_path, 'w') as f:
+          json.dump(stats, f, indent=2)
+
+      print("Dataset Statistics:")
+      print(f"  Total records: {stats['total_records']}")
+      print(f"  Total tokens: {stats['token_statistics']['total']:,}")
+      print(f"  Avg tokens/record: {stats['token_statistics']['mean']:.1f}")
+      print(f"  Token range: {stats['token_statistics']['min']} - {stats['token_statistics']['max']}")
+      print(f"  P90 tokens: {stats['token_statistics']['p90']:.0f}")
+      print(f"\nCost Estimates:")
+      print(f"  GPT-3.5 fine-tuning: {stats['cost_estimates']['gpt35_turbo_fine_tune']}")
+      print(f"  GPT-4 fine-tuning: {stats['cost_estimates']['gpt4_fine_tune']}")
+
+      print(f"final_record_count={stats['total_records']}")
+      print(f"total_tokens={stats['token_statistics']['total']}")
+
+  # ============================================
+  # Stage 8: Prepare Output
+  # ============================================
+  - id: prepare_output
+    type: io.kestra.plugin.scripts.shell.Commands
+    description: Prepare final output files
+    dependsOn:
+      - evaluate
+    commands:
+      - cp "{{ vars.work_dir }}/formatted/dataset.jsonl" "{{ vars.work_dir }}/output/train.jsonl"
+      - echo "Output prepared in {{ vars.work_dir }}/output/"
+
+  # ============================================
+  # Stage 9: Publish (Optional)
+  # ============================================
+  - id: publish
+    type: io.kestra.plugin.core.flow.If
+    description: Publish to HuggingFace Hub (if enabled)
+    dependsOn:
+      - prepare_output
+    condition: "{{ inputs.publish_to_hub }}"
+    then:
+      - id: publish_to_hub
+        type: io.kestra.plugin.scripts.python.Script
+        containerImage: "{{ vars.python_image }}"
+        beforeCommands:
+          - pip install datasets huggingface_hub
+        env:
+          HF_TOKEN: "{{ secret('HF_TOKEN') }}"
+        script: |
+          from datasets import load_dataset
+          from huggingface_hub import HfApi
+          import os
+
+          repo_name = "{{ inputs.hub_repo_name }}"
+          input_path = "{{ vars.work_dir }}/output/train.jsonl"
+
+          # Load and push
+          dataset = load_dataset("json", data_files=input_path, split="train")
+
+          dataset.push_to_hub(
+              repo_name,
+              token=os.environ.get("HF_TOKEN"),
+              private=True
+          )
+
+          print(f"Published to: https://huggingface.co/datasets/{repo_name}")
+
+  # ============================================
+  # Stage 10: Final Report
+  # ============================================
+  - id: final_report
+    type: io.kestra.plugin.scripts.python.Script
+    description: Generate final pipeline report
+    dependsOn:
+      - publish
+    containerImage: "{{ vars.python_image }}"
+    script: |
+      import json
+      from datetime import datetime
+
+      stats_path = "{{ vars.work_dir }}/output/statistics.json"
+      report_path = "{{ vars.work_dir }}/output/pipeline_report.md"
+
+      with open(stats_path, 'r') as f:
+          stats = json.load(f)
+
+      report = f"""# Dataset Pipeline Report
+
+      ## Execution Summary
+      - **Run ID**: {{ execution.id }}
+      - **Completed**: {datetime.now().isoformat()}
+      - **Source**: {{ inputs.source_type }} - {{ inputs.source_path }}
+      - **Output Format**: {{ inputs.output_format }}
+      - **Target Model**: {{ inputs.target_model }}
+
+      ## Dataset Statistics
+      - **Total Records**: {stats['total_records']:,}
+      - **Total Tokens**: {stats['token_statistics']['total']:,}
+      - **Average Tokens/Record**: {stats['token_statistics']['mean']:.1f}
+      - **Token Range**: {stats['token_statistics']['min']} - {stats['token_statistics']['max']}
+
+      ## Token Distribution
+      - **P25**: {stats['token_statistics']['p25']:.0f}
+      - **P50 (Median)**: {stats['token_statistics']['median']:.0f}
+      - **P75**: {stats['token_statistics']['p75']:.0f}
+      - **P90**: {stats['token_statistics']['p90']:.0f}
+      - **P99**: {stats['token_statistics']['p99']:.0f}
+
+      ## Cost Estimates
+      - **GPT-3.5 Turbo Fine-tuning**: {stats['cost_estimates']['gpt35_turbo_fine_tune']}
+      - **GPT-4 Fine-tuning**: {stats['cost_estimates']['gpt4_fine_tune']}
+
+      ## Quality Check
+      - **Minimum Examples Met**: {'Yes' if stats['quality_threshold_met'] else 'No'}
+
+      ## Output Files
+      - `train.jsonl` - Training dataset
+      - `statistics.json` - Full statistics
+      - `pipeline_report.md` - This report
+
+      ---
+      *Generated by LLM Dataset Pipeline v1.0*
+      """
+
+      with open(report_path, 'w') as f:
+          f.write(report)
+
+      print(report)
+      print(f"\nPipeline complete! Output directory: {{ vars.work_dir }}/output/")
+
+# ============================================
+# Error Handling
+# ============================================
+errors:
+  - id: error_handler
+    type: io.kestra.plugin.core.flow.Flow
+    namespace: community.llm.datasets
+    flowId: dataset-pipeline-error-handler
+    inputs:
+      execution_id: "{{ execution.id }}"
+      error_message: "{{ error.message }}"
+      failed_task: "{{ error.taskId }}"
+
+# ============================================
+# Triggers (Optional)
+# ============================================
+triggers:
+  - id: schedule_daily
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 2 * * *"  # Run at 2 AM daily
+    disabled: true
+    inputs:
+      source_type: huggingface_hub
+      source_path: "your-org/daily-dataset"
+      output_format: chatml
+      target_model: llama3
+
+  - id: webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+    disabled: true
+    key: "dataset-pipeline-webhook"
+
+# ============================================
+# Plugin Defaults
+# ============================================
+pluginDefaults:
+  - type: io.kestra.plugin.scripts.python.Script
+    values:
+      warningOnStdErr: false
+      outputFiles:
+        - "*.json"
+        - "*.jsonl"
+        - "*.md"

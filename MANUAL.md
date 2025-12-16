@@ -6,6 +6,40 @@ Compiled from official documentation by HuggingFace, OpenAI, Anthropic, Eleuther
 
 ---
 
+## Visual Navigation
+
+> **New to this manual?** Start with the [Visual Architecture Guide](VISUAL-ARCHITECTURE.md) for diagrams and flowcharts.
+
+### Layer Map
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  Layer 5: REFERENCE           │ Sources & Attribution                       │
+├───────────────────────────────┼─────────────────────────────────────────────┤
+│  Layer 4: ASSESSMENT          │ Evaluation & Metrics (Ch 8)                 │
+├───────────────────────────────┼─────────────────────────────────────────────┤
+│  Layer 3: OPTIMIZATION        │ Quality (Ch 4) │ Unsloth (Ch 7)             │
+├───────────────────────────────┼─────────────────────────────────────────────┤
+│  Layer 2: IMPLEMENTATION      │ Instructions (Ch 3) │ Formats (Ch 5)        │
+│                               │ Tools (Ch 6) │ Production (Ch 9)            │
+├───────────────────────────────┼─────────────────────────────────────────────┤
+│  Layer 1: FOUNDATION          │ Introduction (Ch 1) │ Design (Ch 2)         │
+└───────────────────────────────┴─────────────────────────────────────────────┘
+```
+
+### Quick Path Selector
+
+| Your Goal | Start Here | Path |
+|-----------|------------|------|
+| Learn fundamentals | Ch 1 | → Ch 2 → Ch 5 → Ch 6 |
+| Format existing data | Ch 5 | → Ch 4 → Ch 6 |
+| Use Unsloth | Ch 7 | → Ch 5 → Ch 6 |
+| Build production pipeline | Ch 9 | → Ch 6 → Ch 4 |
+| Evaluate quality | Ch 8 | → Ch 4 |
+| Automate with Kestra | [Workflows](workflows/) | → Ch 6 |
+
+---
+
 ## Table of Contents
 
 ### [Chapter 1: Introduction](01-introduction/README.md)
@@ -279,6 +313,38 @@ Compiled from official documentation by HuggingFace, OpenAI, Anthropic, Eleuther
 
 ---
 
+### [Chapter 9: Production Engineering](09-production-engineering/README.md)
+**Building Robust Dataset Pipelines**
+- Error handling strategies
+- Graceful degradation patterns
+- Recovery from failures
+
+**State and Memory Management:**
+- Checkpoint-based processing
+- Resumable pipelines
+- Memory-efficient streaming
+- Caching expensive operations
+
+**Concurrency and Parallelism:**
+- Multiprocessing for CPU tasks
+- GPU batching for embeddings
+- Async operations for I/O
+- HuggingFace parallel processing
+
+**Dependency Management:**
+- Version pinning
+- Environment specification
+- Docker containerization
+- Import validation
+
+**Key Patterns:**
+- Production pipeline example
+- Error recovery callbacks
+- Parallel data processing
+- Reproducible environments
+
+---
+
 ### [References: Complete Source List](references/SOURCES.md)
 **HuggingFace Documentation**
 - TRL, Transformers, Datasets library
@@ -331,6 +397,10 @@ Compiled from official documentation by HuggingFace, OpenAI, Anthropic, Eleuther
 **Need to clean data?** → Chapter 4 (Data Quality)
 
 **Setting up pipeline?** → Chapter 6 (Tools and Pipelines)
+
+**Building for production?** → Chapter 9 (Production Engineering)
+
+**Want automation?** → [Kestra Workflows](workflows/)
 
 **Ready to evaluate?** → Chapter 8 (Evaluation)
 
@@ -441,13 +511,30 @@ Compiled from official documentation by HuggingFace, OpenAI, Anthropic, Eleuther
 
 ### Integration with CommunityLLM/Kestra
 
-This manual serves as reference documentation for dataset preparation in Kestra workflows:
+This manual includes ready-to-use [Kestra workflows](workflows/) for automated dataset preparation:
 
+**Available Workflows:**
+- `dataset-pipeline.yaml` - End-to-end dataset processing pipeline
+
+**Quick Start:**
+```bash
+# Deploy workflow
+kestra flow namespace update community.llm.datasets workflows/
+
+# Execute
+kestra execution trigger \
+  --namespace community.llm.datasets \
+  --flow dataset-pipeline \
+  --inputs '{"source_type": "local", "source_path": "data.jsonl", "output_format": "chatml"}'
+```
+
+**Manual Integration:**
 1. **Reference chapters** in task documentation
 2. **Link specific sections** for validation steps
 3. **Use code examples** from Chapter 6 for pipeline tasks
 4. **Apply quality checks** from Chapter 4 in automated flows
 5. **Implement evaluation** from Chapter 8 in CI/CD
+6. **Apply production patterns** from Chapter 9 for reliability
 
 ---
 
