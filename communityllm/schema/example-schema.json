@@ -1,0 +1,368 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/not-qty/fine-tuning-dataset-manual/communityllm/schema/example-schema.json",
+  "title": "CommunityLLM Training Example",
+  "description": "Schema for CommunityLLM fine-tuning examples using 5-section structured knowledge packages",
+  "type": "object",
+  "required": ["metadata", "sections", "conversation"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Example metadata for tracking and categorization",
+      "required": ["id", "category", "version", "created_at"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Unique identifier (kebab-case)"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "01-community-organizing",
+            "02-canvassing-outreach",
+            "03-consensus-decision-making",
+            "04-mutual-aid",
+            "05-cooperation-collective-ownership",
+            "06-interpersonal-skills",
+            "07-peer-support",
+            "08-knowledge-management",
+            "09-leadership-development",
+            "10-emergency-resilience"
+          ],
+          "description": "Dataset category"
+        },
+        "subcategory": {
+          "type": "string",
+          "description": "More specific topic within the category"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date",
+          "description": "Creation date (YYYY-MM-DD)"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date",
+          "description": "Last update date (YYYY-MM-DD)"
+        },
+        "author": {
+          "type": "string",
+          "description": "Author or source attribution"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Searchable tags"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"],
+          "description": "Complexity level"
+        },
+        "organization_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "nonprofit",
+              "cooperative",
+              "mutual-aid",
+              "union",
+              "community-group",
+              "advocacy-org",
+              "faith-based",
+              "neighborhood-association",
+              "political-campaign",
+              "other"
+            ]
+          },
+          "description": "Types of organizations this applies to"
+        },
+        "political_neutrality": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirms content is politically neutral"
+        },
+        "token_estimate": {
+          "type": "integer",
+          "description": "Estimated token count for complete example"
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "description": "The 5-section knowledge package structure",
+      "required": ["foundational_knowledge", "example_library", "universal_templates", "context_writing", "generated_samples"],
+      "properties": {
+        "foundational_knowledge": {
+          "type": "object",
+          "description": "Section 1: What is this domain/concept? Theory, definitions, principles",
+          "required": ["title", "content"],
+          "properties": {
+            "title": { "type": "string" },
+            "content": {
+              "type": "object",
+              "properties": {
+                "definition": {
+                  "type": "string",
+                  "description": "Core definition of the concept"
+                },
+                "principles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string" },
+                      "description": { "type": "string" }
+                    },
+                    "required": ["name", "description"]
+                  },
+                  "description": "Key principles underlying this domain"
+                },
+                "theory": {
+                  "type": "string",
+                  "description": "Theoretical framework and background"
+                },
+                "key_terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": { "type": "string" },
+                      "definition": { "type": "string" }
+                    },
+                    "required": ["term", "definition"]
+                  },
+                  "description": "Glossary of essential terms"
+                },
+                "historical_context": {
+                  "type": "string",
+                  "description": "Historical background when relevant"
+                }
+              }
+            }
+          }
+        },
+        "example_library": {
+          "type": "object",
+          "description": "Section 2: Concrete instances - many real-world examples",
+          "required": ["title", "examples"],
+          "properties": {
+            "title": { "type": "string" },
+            "examples": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["name", "description", "context"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "context": {
+                    "type": "string",
+                    "description": "Organization type, size, situation"
+                  },
+                  "outcome": { "type": "string" },
+                  "lessons_learned": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "source": {
+                    "type": "string",
+                    "description": "Attribution or reference"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "universal_templates": {
+          "type": "object",
+          "description": "Section 3: Reusable frameworks applicable across organization types",
+          "required": ["title", "templates"],
+          "properties": {
+            "title": { "type": "string" },
+            "templates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["name", "purpose", "structure"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "purpose": { "type": "string" },
+                  "structure": {
+                    "type": "string",
+                    "description": "Template structure with placeholders using {{variable}} syntax"
+                  },
+                  "variables": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": { "type": "string" },
+                        "description": { "type": "string" },
+                        "example_values": {
+                          "type": "array",
+                          "items": { "type": "string" }
+                        }
+                      },
+                      "required": ["name", "description"]
+                    }
+                  },
+                  "usage_notes": { "type": "string" },
+                  "adaptations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "organization_type": { "type": "string" },
+                        "modifications": { "type": "string" }
+                      }
+                    },
+                    "description": "How to adapt for different org types"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "context_writing": {
+          "type": "object",
+          "description": "Section 4: How to situate/frame - contextualization guidance",
+          "required": ["title", "guidance"],
+          "properties": {
+            "title": { "type": "string" },
+            "guidance": {
+              "type": "object",
+              "properties": {
+                "overview": {
+                  "type": "string",
+                  "description": "General approach to contextualizing this knowledge"
+                },
+                "audience_considerations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "audience": { "type": "string" },
+                      "approach": { "type": "string" }
+                    }
+                  },
+                  "description": "How to adapt for different audiences"
+                },
+                "situational_factors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factor": { "type": "string" },
+                      "consideration": { "type": "string" }
+                    }
+                  },
+                  "description": "Situational factors to consider"
+                },
+                "framing_patterns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "pattern_name": { "type": "string" },
+                      "description": { "type": "string" },
+                      "example": { "type": "string" }
+                    }
+                  },
+                  "description": "Common framing approaches"
+                },
+                "common_pitfalls": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "generated_samples": {
+          "type": "object",
+          "description": "Section 5: Demonstrated application - actual outputs showing proper use",
+          "required": ["title", "samples"],
+          "properties": {
+            "title": { "type": "string" },
+            "samples": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["scenario", "output"],
+                "properties": {
+                  "scenario": {
+                    "type": "object",
+                    "properties": {
+                      "organization_type": { "type": "string" },
+                      "situation": { "type": "string" },
+                      "request": { "type": "string" }
+                    },
+                    "required": ["situation", "request"]
+                  },
+                  "output": {
+                    "type": "string",
+                    "description": "The complete, properly formatted output"
+                  },
+                  "annotations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "element": { "type": "string" },
+                        "explanation": { "type": "string" }
+                      }
+                    },
+                    "description": "Explanations of why this output is good"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conversation": {
+      "type": "object",
+      "description": "The actual training conversation that uses the knowledge package",
+      "required": ["system_prompt", "turns"],
+      "properties": {
+        "system_prompt": {
+          "type": "string",
+          "description": "System prompt establishing CommunityLLM's role and context"
+        },
+        "background_context": {
+          "type": "string",
+          "description": "Large context payload from sections 1-4 (injected into context)"
+        },
+        "turns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["role", "content"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": ["user", "assistant"]
+              },
+              "content": { "type": "string" }
+            }
+          },
+          "description": "Multi-turn conversation demonstrating knowledge application"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

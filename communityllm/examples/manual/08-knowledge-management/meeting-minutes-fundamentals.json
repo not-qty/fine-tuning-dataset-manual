@@ -1,0 +1,435 @@
+{
+  "metadata": {
+    "id": "meeting-minutes-fundamentals",
+    "category": "08-knowledge-management",
+    "subcategory": "meeting-documentation",
+    "version": "1.0.0",
+    "created_at": "2024-12-30",
+    "author": "CommunityLLM Manual Creation",
+    "tags": ["meetings", "documentation", "minutes", "governance", "transparency"],
+    "difficulty": "beginner",
+    "organization_types": ["nonprofit", "cooperative", "mutual-aid", "union", "community-group", "advocacy-org", "faith-based", "neighborhood-association"],
+    "political_neutrality": true,
+    "token_estimate": 12500
+  },
+  "sections": {
+    "foundational_knowledge": {
+      "title": "Foundational Knowledge: Meeting Minutes",
+      "content": {
+        "definition": "Meeting minutes are the official written record of what occurred during a meeting, including decisions made, actions assigned, and key discussion points. They serve as the institutional memory of an organization, providing accountability, transparency, and continuity across leadership transitions.",
+        "principles": [
+          {
+            "name": "Accuracy Over Completeness",
+            "description": "Minutes should accurately capture decisions and action items rather than transcribe every word spoken. Focus on what was decided, not every argument made."
+          },
+          {
+            "name": "Accessibility",
+            "description": "Minutes should be written clearly enough that someone who wasn't present can understand what happened. Avoid insider jargon without explanation."
+          },
+          {
+            "name": "Timeliness",
+            "description": "Minutes should be distributed within 24-48 hours while memories are fresh, allowing for corrections before the next meeting."
+          },
+          {
+            "name": "Neutrality",
+            "description": "Minutes record what happened, not the minute-taker's opinion of what happened. Attribute statements to speakers when relevant, but avoid editorializing."
+          },
+          {
+            "name": "Actionability",
+            "description": "Every action item should have a clear owner and deadline. Vague commitments like 'we'll look into it' should be pressed for specifics."
+          }
+        ],
+        "theory": "Meeting minutes emerged from parliamentary procedure traditions, where formal record-keeping ensured democratic accountability. Robert's Rules of Order (1876) codified minutes as essential to legitimate organizational governance. In community organizing contexts, minutes serve multiple functions: they create accountability (who said they'd do what), preserve institutional memory (what did we decide last year about this?), protect the organization legally (proving proper process was followed), and enable transparency (allowing members who couldn't attend to stay informed). Modern practice has evolved from verbatim transcription toward action-focused documentation that emphasizes decisions and next steps over discussion details.",
+        "key_terms": [
+          {
+            "term": "Quorum",
+            "definition": "The minimum number of members who must be present for official business to be conducted. Decisions made without quorum may not be valid."
+          },
+          {
+            "term": "Motion",
+            "definition": "A formal proposal for the group to take action or make a decision. Recorded as 'Member X moved to...' with the outcome noted."
+          },
+          {
+            "term": "Action Item",
+            "definition": "A specific task assigned to a specific person with a deadline. The core output that drives work between meetings."
+          },
+          {
+            "term": "Consent Agenda",
+            "definition": "Routine items bundled together for approval without discussion, saving meeting time. Minutes typically note 'consent agenda approved' rather than each item."
+          },
+          {
+            "term": "Executive Session",
+            "definition": "A private portion of a meeting, often for personnel or legal matters. Minutes note that executive session occurred but typically don't record details."
+          },
+          {
+            "term": "Tabling",
+            "definition": "Postponing discussion of an item to a future meeting. Minutes should note why and when the item will return."
+          },
+          {
+            "term": "Amendment",
+            "definition": "A proposed change to a motion before voting. Minutes record both original motion and amendments."
+          }
+        ],
+        "historical_context": "Formal meeting minutes trace to medieval guild records and church vestry meetings. The practice was democratized through labor unions in the 19th century, where minutes protected workers' organizing by creating official records of collective decisions. The tradition of reading and approving previous minutes ensures collective ownership of the record."
+      }
+    },
+    "example_library": {
+      "title": "Example Library: Meeting Minutes in Practice",
+      "examples": [
+        {
+          "name": "Worker Cooperative Monthly Board Meeting",
+          "description": "A 15-member worker-owned bakery cooperative holds monthly board meetings. Their minute-taker rotates among members to distribute the labor and ensure everyone learns the skill. Minutes are posted in the break room within 48 hours and formally approved at the next meeting.",
+          "context": "Worker cooperative, 15 members, food service industry, urban location",
+          "outcome": "After implementing structured minutes with clear action items, task completion between meetings improved from roughly 60% to over 90%. New members reported feeling more included because they could read past minutes to understand ongoing projects.",
+          "lessons_learned": [
+            "Rotating the minute-taker role builds organizational capacity and prevents burnout",
+            "Physical posting of minutes (not just email) reaches members who don't check email regularly",
+            "Color-coding action items by responsible party made follow-up easier"
+          ],
+          "source": "US Federation of Worker Cooperatives case study collection"
+        },
+        {
+          "name": "Neighborhood Association Contentious Zoning Meeting",
+          "description": "A neighborhood association faced a divisive vote on whether to support a new development. Emotions ran high, and some members later disputed what was decided. The detailed minutes, which recorded the exact motion, vote count, and that proper process was followed, resolved the dispute.",
+          "context": "Neighborhood association, 200+ households, suburban residential area, contested development proposal",
+          "outcome": "When a member claimed the vote was improper, the minutes documented that quorum was present (47 of 200 households represented, exceeding the 25-household minimum), the motion was properly seconded, and the vote was 28-19 in favor. The clear record prevented an organizational crisis.",
+          "lessons_learned": [
+            "For contentious issues, record vote counts, not just 'motion passed'",
+            "Note quorum explicitly when decisions may be challenged",
+            "Having members sign in creates an attendance record that supports minutes"
+          ],
+          "source": "National Civic League neighborhood governance resources"
+        },
+        {
+          "name": "Mutual Aid Network Emergency Response",
+          "description": "A mutual aid network formed rapidly during a crisis and initially operated without formal minutes. After confusion about who was handling what and duplicate efforts wasting resources, they implemented simple meeting notes focused entirely on action items.",
+          "context": "Mutual aid network, 30 active volunteers, emergency response context, informal structure",
+          "outcome": "Their streamlined format—just date, attendees, and action items with owners and deadlines—took only 5 minutes to write up but dramatically reduced coordination failures. Volunteers could check the shared document to see exactly what they'd committed to.",
+          "lessons_learned": [
+            "In fast-moving situations, minimal minutes focused on actions are better than no minutes",
+            "Shared digital documents work when everyone has phone access",
+            "Action items need deadlines even if the deadline is 'by end of day today'"
+          ],
+          "source": "Mutual Aid Hub documentation practices guide"
+        },
+        {
+          "name": "Union Local Grievance Committee",
+          "description": "A union local's grievance committee learned the hard way that detailed minutes matter when management claimed a grievance was filed late. Their minutes documenting the original filing date and all subsequent steps proved the timeline.",
+          "context": "Labor union local, manufacturing sector, formal grievance procedure, adversarial management relationship",
+          "outcome": "The grievance proceeded because minutes established the paper trail. The local subsequently adopted a policy of sending meeting minutes to management after joint meetings to create a shared record both parties acknowledged.",
+          "lessons_learned": [
+            "In adversarial contexts, minutes are legal protection",
+            "Sharing minutes with the other party prevents 'he said, she said' disputes",
+            "Date and time stamps matter for procedural deadlines"
+          ],
+          "source": "Labor Notes organizing guide"
+        },
+        {
+          "name": "Faith Community Social Justice Committee",
+          "description": "A church social justice committee struggled with volunteer burnout partly because action items weren't being tracked. The same eager volunteers kept taking on tasks while others weren't asked. Implementing minutes with visible action item tracking revealed the imbalance.",
+          "context": "Faith-based organization, 50-member committee, volunteer-driven, diverse age range",
+          "outcome": "When minutes showed that 80% of action items went to the same 5 people, the committee restructured to intentionally distribute tasks. They also started noting in minutes when someone couldn't take on a task due to existing commitments, normalizing saying no.",
+          "lessons_learned": [
+            "Minutes can reveal participation patterns that aren't obvious in the moment",
+            "Tracking who takes action items over time surfaces equity issues",
+            "Explicitly recording when people decline tasks reduces pressure to overcommit"
+          ],
+          "source": "Interfaith community organizing network"
+        }
+      ]
+    },
+    "universal_templates": {
+      "title": "Universal Templates: Meeting Minutes",
+      "templates": [
+        {
+          "name": "Standard Meeting Minutes Template",
+          "purpose": "A comprehensive template suitable for formal organizational meetings requiring official records",
+          "structure": "# {{organization_name}}\n## {{meeting_type}} - Meeting Minutes\n\n**Date:** {{date}}\n**Time:** {{start_time}} - {{end_time}}\n**Location:** {{location}}\n\n### Attendance\n**Present:** {{attendees_present}}\n**Absent:** {{attendees_absent}}\n**Guests:** {{guests}}\n\n**Quorum:** {{quorum_status}}\n\n### Call to Order\nMeeting called to order at {{start_time}} by {{facilitator}}.\n\n### Approval of Previous Minutes\n{{previous_minutes_status}}\n\n### Agenda Items\n\n#### {{agenda_item_1_title}}\n{{agenda_item_1_discussion}}\n\n**Decision:** {{agenda_item_1_decision}}\n**Action Items:**\n- [ ] {{action_item}} - {{responsible_party}} - Due: {{deadline}}\n\n#### {{agenda_item_2_title}}\n{{agenda_item_2_discussion}}\n\n**Decision:** {{agenda_item_2_decision}}\n**Action Items:**\n- [ ] {{action_item}} - {{responsible_party}} - Due: {{deadline}}\n\n### Announcements\n{{announcements}}\n\n### Next Meeting\n**Date:** {{next_meeting_date}}\n**Time:** {{next_meeting_time}}\n**Location:** {{next_meeting_location}}\n\n### Adjournment\nMeeting adjourned at {{end_time}}.\n\n**Minutes prepared by:** {{minute_taker}}\n**Minutes approved:** {{approval_date}}",
+          "variables": [
+            {
+              "name": "organization_name",
+              "description": "Official name of the organization",
+              "example_values": ["Riverside Housing Cooperative", "UAW Local 2322", "East Side Mutual Aid"]
+            },
+            {
+              "name": "meeting_type",
+              "description": "Type of meeting being documented",
+              "example_values": ["Board of Directors", "General Membership", "Committee", "Working Group"]
+            },
+            {
+              "name": "quorum_status",
+              "description": "Whether quorum requirements were met",
+              "example_values": ["Quorum present (12 of 20 board members)", "Quorum not present - informational meeting only", "Quorum present per bylaws Article IV"]
+            },
+            {
+              "name": "previous_minutes_status",
+              "description": "Outcome of reviewing previous meeting minutes",
+              "example_values": ["Minutes of November 15 meeting approved as distributed", "Minutes approved with correction to action item #3", "Minutes tabled pending clarification from treasurer"]
+            }
+          ],
+          "usage_notes": "This comprehensive template works best for formal governance meetings where official records are required. For working meetings or informal gatherings, consider the Action-Focused template instead.",
+          "adaptations": [
+            {
+              "organization_type": "Worker Cooperative",
+              "modifications": "Add a section for 'Member Concerns' before adjournment. Include patronage/profit-sharing discussions in a standing agenda section."
+            },
+            {
+              "organization_type": "Labor Union",
+              "modifications": "Add sections for 'Grievance Report' and 'Organizing Updates.' Note any management representatives present in a separate section from member attendance."
+            },
+            {
+              "organization_type": "Mutual Aid Network",
+              "modifications": "Simplify attendance to just a count if anonymity matters. Add 'Community Needs Identified' and 'Resources Available' sections."
+            }
+          ]
+        },
+        {
+          "name": "Action-Focused Quick Minutes",
+          "purpose": "A streamlined template for working meetings where tracking action items is the priority",
+          "structure": "# {{meeting_name}} - {{date}}\n\n**Present:** {{attendees}}\n\n## Decisions Made\n{{decisions_list}}\n\n## Action Items\n| Task | Owner | Due Date | Status |\n|------|-------|----------|--------|\n| {{task_1}} | {{owner_1}} | {{due_1}} | {{status_1}} |\n| {{task_2}} | {{owner_2}} | {{due_2}} | {{status_2}} |\n| {{task_3}} | {{owner_3}} | {{due_3}} | {{status_3}} |\n\n## Notes\n{{brief_notes}}\n\n## Next Meeting\n{{next_meeting_info}}",
+          "variables": [
+            {
+              "name": "meeting_name",
+              "description": "Informal name or purpose of the meeting",
+              "example_values": ["Fundraiser Planning", "Website Redesign", "Outreach Team Check-in"]
+            },
+            {
+              "name": "decisions_list",
+              "description": "Bulleted list of decisions made",
+              "example_values": ["- Logo design B selected\n- Event date confirmed for March 15\n- Budget cap set at $500"]
+            },
+            {
+              "name": "status_1",
+              "description": "Current status of the action item",
+              "example_values": ["Not started", "In progress", "Blocked - needs info from finance", "Complete"]
+            }
+          ],
+          "usage_notes": "Use this template when you need to capture outcomes quickly without formal process documentation. Ideal for working groups, project teams, and informal coordination meetings.",
+          "adaptations": [
+            {
+              "organization_type": "All types",
+              "modifications": "This template is intentionally universal. Add organization-specific headers only if required by bylaws or policy."
+            }
+          ]
+        },
+        {
+          "name": "Consent Agenda Bundle Template",
+          "purpose": "Template for documenting items approved via consent agenda to save meeting time",
+          "structure": "## Consent Agenda - {{date}}\n\nThe following items were approved without discussion as part of the consent agenda:\n\n{{consent_items_list}}\n\n**Motion:** Consent agenda approved.\n**Moved by:** {{mover}}\n**Seconded by:** {{seconder}}\n**Vote:** {{vote_result}}\n\n---\n\n**Items Removed from Consent Agenda for Discussion:**\n{{removed_items}}",
+          "variables": [
+            {
+              "name": "consent_items_list",
+              "description": "Numbered list of routine items bundled for consent",
+              "example_values": ["1. Approval of October meeting minutes\n2. Acceptance of treasurer's report\n3. Ratification of email vote on vendor contract\n4. Committee appointment: J. Smith to Fundraising Committee"]
+            },
+            {
+              "name": "removed_items",
+              "description": "Any items a member requested to discuss separately",
+              "example_values": ["None", "Item 3 (vendor contract) removed at request of Member Garcia - see discussion under New Business"]
+            }
+          ],
+          "usage_notes": "The consent agenda bundles routine, non-controversial items for approval as a group. Any member can request an item be removed for individual discussion. Distribute the consent agenda materials before the meeting so members can review.",
+          "adaptations": [
+            {
+              "organization_type": "Nonprofit Board",
+              "modifications": "Include financial reports and committee reports as standard consent items. Note fiduciary acknowledgment for financial items."
+            },
+            {
+              "organization_type": "Cooperative",
+              "modifications": "Member applications and routine policy acknowledgments are good consent agenda items."
+            }
+          ]
+        }
+      ]
+    },
+    "context_writing": {
+      "title": "Context Writing: Situating Meeting Minutes Guidance",
+      "guidance": {
+        "overview": "Effective meeting minutes require understanding your audience and purpose. The same meeting might need different documentation for internal records vs. member communication vs. legal files. Consider who will read these minutes, when they'll read them, and what they need to learn or verify.",
+        "audience_considerations": [
+          {
+            "audience": "Members who attended",
+            "approach": "Focus on decisions and action items they need to remember. They don't need extensive context since they were there. Distribute quickly while memory is fresh."
+          },
+          {
+            "audience": "Members who couldn't attend",
+            "approach": "Include enough context that they can understand decisions without having heard the discussion. Note key arguments on both sides of contentious issues. Make them feel included, not left out."
+          },
+          {
+            "audience": "Future members/leadership",
+            "approach": "Provide context that won't be obvious later. 'We decided X because of the pandemic' will make sense in 2024 but might puzzle someone reading in 2030. Brief context notes help."
+          },
+          {
+            "audience": "External stakeholders (funders, regulators)",
+            "approach": "Emphasize proper process, quorum, voting procedures. These readers want assurance that governance is legitimate. Formal language matters more here."
+          },
+          {
+            "audience": "Legal/audit purposes",
+            "approach": "Date everything. Note who was present. Document that required procedures were followed. Keep indefinitely. These minutes might be subpoenaed years later."
+          }
+        ],
+        "situational_factors": [
+          {
+            "factor": "Contentious decisions",
+            "consideration": "Record vote counts, not just outcomes. Note that proper procedure was followed. Consider recording who voted which way only if your bylaws require it or members request it—otherwise just the count protects individual members while documenting the decision."
+          },
+          {
+            "factor": "Personnel matters",
+            "consideration": "Use executive session for sensitive personnel discussions. Minutes note that executive session occurred and general topic ('personnel matter') but not details. Separate, confidential notes may be kept by a designated officer."
+          },
+          {
+            "factor": "Legal exposure",
+            "consideration": "If discussing potential litigation, contracts, or legally sensitive matters, consult with legal counsel about what should and shouldn't be in minutes. Some discussions are better kept out of discoverable records."
+          },
+          {
+            "factor": "Virtual/hybrid meetings",
+            "consideration": "Note the meeting format. Document how remote attendees participated in votes. Note any technical difficulties that affected participation. Some jurisdictions require specific documentation for virtual meeting legitimacy."
+          },
+          {
+            "factor": "Emergency meetings",
+            "consideration": "Document the emergency justification and how notice was provided. Note any reduced quorum provisions invoked. Ensure proper ratification at next regular meeting if required by bylaws."
+          }
+        ],
+        "framing_patterns": [
+          {
+            "pattern_name": "Decision-First Framing",
+            "description": "Lead each agenda item with the decision or outcome, then provide supporting context. Readers can quickly scan for decisions and dig into details only when needed.",
+            "example": "**Decision:** The board approved the 2024 budget as presented, with a 3% increase to program staff salaries.\n\n*Discussion: The finance committee presented three budget scenarios. After discussion of revenue projections and program priorities, the board selected Scenario B...*"
+          },
+          {
+            "pattern_name": "Action-Forward Framing",
+            "description": "Highlight action items prominently, making them impossible to miss. Use formatting (bold, checkboxes, tables) to make action items scannable.",
+            "example": "**ACTION ITEMS FROM THIS MEETING:**\n- [ ] **Maria** - Draft revised policy by Jan 15\n- [ ] **Finance Committee** - Present Q4 report at February meeting\n- [ ] **All Board Members** - Review strategic plan before retreat"
+          },
+          {
+            "pattern_name": "Neutral Reporter Framing",
+            "description": "Write as an objective observer, not a participant. Use third person and avoid evaluative language. Report what was said, not whether it was good or valid.",
+            "example": "Member Thompson expressed concern that the timeline was unrealistic given current staffing. Member Rodriguez noted that similar projects had been completed in comparable timeframes. The committee decided to proceed with the original timeline while monitoring progress weekly."
+          }
+        ],
+        "common_pitfalls": [
+          "Recording too much: Verbatim transcription buries important decisions in walls of text. Focus on outcomes, not process.",
+          "Recording too little: 'We discussed the budget' tells future readers nothing. Include enough that someone could understand what was decided and why.",
+          "Editorializing: 'After a productive discussion...' or 'Unfortunately, the motion failed' inserts opinion. Stick to facts.",
+          "Vague action items: 'Look into this' is not an action item. Every action needs an owner and deadline.",
+          "Delayed distribution: Minutes sent weeks later lose their value for accountability. Aim for 24-48 hours.",
+          "Inconsistent formatting: Templates exist for a reason. Consistent structure makes minutes searchable and comparable over time.",
+          "Missing quorum notation: Failing to document quorum can invalidate decisions later. Always note attendance vs. quorum requirement."
+        ]
+      }
+    },
+    "generated_samples": {
+      "title": "Generated Samples: Meeting Minutes Examples",
+      "samples": [
+        {
+          "scenario": {
+            "organization_type": "Worker Cooperative",
+            "situation": "Monthly board meeting of a 25-member worker-owned grocery cooperative. Key agenda items include approving a new employee handbook, discussing expansion to a second location, and addressing a member's grievance about scheduling.",
+            "request": "Generate meeting minutes for this board meeting."
+          },
+          "output": "# Green Valley Food Co-op\n## Board of Directors - Meeting Minutes\n\n**Date:** Tuesday, December 10, 2024\n**Time:** 6:30 PM - 8:45 PM\n**Location:** Community Room, 142 Main Street\n\n### Attendance\n**Present:** Sarah Chen (President), Marcus Williams (Vice President), Aisha Johnson (Treasurer), Roberto Martinez (Secretary), Devon Park, Linda Okonkwo, James Fitzgerald (7 of 9 board members)\n**Absent:** Michelle Torres, Kevin O'Brien (both excused)\n**Staff Present:** Hannah Moore (General Manager)\n**Guests:** None\n\n**Quorum:** Present (7 of 9 = 78%, exceeds 51% requirement)\n\n### Call to Order\nMeeting called to order at 6:32 PM by President Chen.\n\n### Approval of Previous Minutes\nMinutes of November 12, 2024 meeting approved as distributed.\n*Motion: Williams / Second: Park / Approved unanimously*\n\n### Treasurer's Report\nTreasurer Johnson reported November financials:\n- Gross sales: $127,450 (up 4% from November 2023)\n- Net margin: 2.8%\n- Member equity: $89,200\n- Cash reserves: 45 days operating expenses\n\nReport accepted and filed.\n\n### Agenda Items\n\n#### 1. Employee Handbook Revision (Action Item)\n\nGM Moore presented the revised employee handbook, incorporating feedback from the October member meeting. Key changes include:\n- Updated PTO policy (now accrues from day one)\n- Clarified grievance procedure timeline\n- Added remote work policy for administrative staff\n\n**Discussion:** Member Fitzgerald asked about the cost impact of the PTO change. Treasurer Johnson estimated approximately $3,200 annually based on typical new hire patterns. Member Okonkwo noted the change aligns with our values of supporting worker wellbeing from the start.\n\n**Decision:** Board approved the revised employee handbook effective January 1, 2025.\n*Motion: Johnson / Second: Okonkwo / Approved 6-0-1 (Martinez abstained, citing insufficient time to review)*\n\n**Action Items:**\n- [ ] Hannah Moore - Distribute final handbook to all members - Due: Dec 20\n- [ ] Roberto Martinez - Update website with new handbook PDF - Due: Dec 31\n\n#### 2. Second Location Feasibility Discussion\n\nGM Moore presented preliminary research on the potential Eastside location (former hardware store at 890 Oak Avenue).\n\nKey findings:\n- Lease: $4,200/month (vs. current $2,800)\n- Buildout estimate: $85,000-$120,000\n- Projected break-even: 18-24 months\n- Community interest: 340 signatures on interest petition\n\n**Discussion:** Extended discussion about timing and financing. President Chen expressed concern about expanding during economic uncertainty. Member Park noted that the Eastside lacks grocery options and this serves our mission. Member Williams suggested exploring cooperative loan options through the National Cooperative Bank.\n\n**Decision:** No decision made. Board directed further research.\n\n**Action Items:**\n- [ ] Hannah Moore - Contact NCB about loan options and requirements - Due: Jan 10\n- [ ] Devon Park - Survey Eastside community about specific needs/preferences - Due: Jan 15\n- [ ] Expansion discussion to return at February meeting\n\n#### 3. Member Grievance: Scheduling Concern (Executive Session)\n\nBoard entered executive session at 7:45 PM to discuss member scheduling grievance per Personnel Policy 5.2.\n\n*Non-board members excused*\n\nBoard returned to regular session at 8:15 PM.\n\n**Decision:** Grievance resolved through mediated agreement. Details confidential per personnel policy.\n\n**Action Items:**\n- [ ] Aisha Johnson - Follow up with involved parties within 5 business days per agreement - Due: Dec 17\n\n### Committee Reports\n\n**Member Engagement Committee** (Okonkwo): Holiday party scheduled December 21. 45 RSVPs received. Volunteers needed for setup.\n\n**Finance Committee** (Johnson): Q4 review scheduled for January meeting. Will include 2025 budget proposal.\n\n### Announcements\n- Co-op Month celebration raised $2,100 for local food bank\n- Regional cooperative conference March 15-17 in Portland - board members interested in attending should notify President Chen by January 15\n\n### Next Meeting\n**Date:** Tuesday, January 14, 2025\n**Time:** 6:30 PM\n**Location:** Community Room, 142 Main Street\n**Agenda items due to Secretary Martinez by January 7**\n\n### Adjournment\nMeeting adjourned at 8:43 PM.\n*Motion: Fitzgerald / Second: Williams / Approved unanimously*\n\n---\n**Minutes prepared by:** Roberto Martinez, Secretary\n**Date prepared:** December 11, 2024\n**Minutes approved:** [To be completed at January meeting]",
+          "annotations": [
+            {
+              "element": "Quorum notation",
+              "explanation": "Explicitly documents both the count (7 of 9) and the percentage, plus the bylaw requirement. This protects decisions if later challenged."
+            },
+            {
+              "element": "Vote recording format",
+              "explanation": "Uses 'Motion: Name / Second: Name / Outcome' format consistently. For the split vote, records the count and notes the abstention with brief reason."
+            },
+            {
+              "element": "Executive session handling",
+              "explanation": "Notes entry and exit times, cites policy authority, and records that a decision was reached without revealing confidential details. Protects both privacy and documentation needs."
+            },
+            {
+              "element": "Action items with specificity",
+              "explanation": "Every action item has an owner name, clear task, and specific deadline. No vague 'look into this' items."
+            },
+            {
+              "element": "Discussion summary balance",
+              "explanation": "Captures key points of discussion without transcribing. Shows both sides of debates (Chen's concern, Park's mission argument) without editorializing."
+            }
+          ]
+        },
+        {
+          "scenario": {
+            "organization_type": "Mutual Aid Network",
+            "situation": "Weekly coordination call for a neighborhood mutual aid network with about 20 active volunteers. They use a simple, action-focused format because volunteers are busy and need quick clarity on commitments.",
+            "request": "Generate quick meeting minutes for this informal coordination call."
+          },
+          "output": "# Westside Mutual Aid - Weekly Coordination\n**Date:** Thursday, December 12, 2024\n**Time:** 7:00 - 7:35 PM (Zoom)\n\n**Present:** Jordan, Priya, Marcus, Ana, Chris, Deb, newcomer: Taylor (8 total)\n\n---\n\n## This Week's Needs Filled\n- ✅ Grocery delivery to Mrs. Patterson (Ana)\n- ✅ Pharmacy pickup x3 (Marcus, Chris, Jordan)\n- ✅ Snow shoveling at 45 Oak St (community volunteer recruited)\n- ⏳ Ride to medical appointment Friday - STILL NEEDED (see below)\n\n## Current Open Requests\n| Need | Details | Volunteer | Status |\n|------|---------|-----------|--------|\n| Medical ride | Friday 12/13, 2pm pickup, VA Hospital | **UNFILLED** | Priya checking her schedule |\n| Weekly grocery | Ongoing Tuesdays, elderly couple | Deb | Covered through January |\n| Pet care | Dec 20-27, 2 cats | Taylor (new!) | Confirmed |\n| Heating assistance | Family needs space heater | — | Jordan found donation, delivering Sat |\n\n## Action Items\n| What | Who | By When |\n|------|-----|--------|\n| Confirm Friday medical ride OR find alternate | Priya → Jordan if no | Friday 9am |\n| Deliver space heater to Elm St family | Jordan | Saturday |\n| Add Taylor to Signal group | Chris | Tonight |\n| Post holiday coverage needs to social | Ana | Sunday |\n| Reach out to neighborhood association re: partnership | Marcus | Next week |\n\n## Quick Notes\n- **Holiday coverage:** Several regular volunteers traveling Dec 23-Jan 2. Need to identify backup coverage - will discuss more at next week's call\n- **New volunteer orientation:** Taylor joined tonight! Background in social work. Interested in helping with neighbor check-ins.\n- **Supply inventory:** Low on grocery bags and hygiene kits. Deb will coordinate donation drive.\n\n## Next Call\n**Thursday, December 19 @ 7pm**\nZoom link same as always\n\n---\n*Notes by: Priya*",
+          "annotations": [
+            {
+              "element": "Streamlined format",
+              "explanation": "No formal parliamentary language. Just what was accomplished, what's needed, and who's doing what. Matches the informal, action-oriented culture of mutual aid."
+            },
+            {
+              "element": "Visual status indicators",
+              "explanation": "Uses ✅ and ⏳ emoji for quick scanning. Volunteers can check at a glance what's handled vs. still needed."
+            },
+            {
+              "element": "Table format for action items",
+              "explanation": "Easy to scan and reference later. Every item has a clear owner and timeline."
+            },
+            {
+              "element": "New volunteer mention",
+              "explanation": "Notes newcomer by name and interests, helping integrate them into the community."
+            },
+            {
+              "element": "Short meeting length noted",
+              "explanation": "The 35-minute duration signals that this group values efficiency - meetings are for coordination, not extended discussion."
+            }
+          ]
+        },
+        {
+          "scenario": {
+            "organization_type": "Nonprofit Board",
+            "situation": "A small nonprofit (community arts center) had a special board meeting to vote on accepting a large grant that requires matching funds and program changes. Some board members had concerns about mission drift.",
+            "request": "Generate meeting minutes that document this important decision with appropriate detail for the permanent record."
+          },
+          "output": "# Riverside Arts Collective\n## Special Meeting of the Board of Directors\n## Meeting Minutes\n\n**Date:** Monday, December 9, 2024\n**Time:** 5:30 PM - 7:15 PM\n**Location:** RAC Gallery, 230 River Road\n**Meeting Type:** Special Meeting - Grant Decision\n\n---\n\n### Notice and Purpose\nThis special meeting was called by Board President Nakamura on December 5, 2024, in accordance with Bylaws Section 4.3, which permits special meetings with 72 hours notice for time-sensitive matters. Written notice was provided to all board members via email on December 5, 2024 at 10:23 AM.\n\n**Purpose:** To consider acceptance of the Morrison Foundation Community Impact Grant.\n\n---\n\n### Attendance\n\n**Board Members Present:**\n- Jennifer Nakamura, President\n- Robert Okafor, Vice President\n- Susan Chen, Treasurer\n- Maria Santos, Secretary\n- David Goldberg\n- Aminata Diallo\n- Peter Kowalski\n\n**Board Members Absent:**\n- Linda Thompson (notified, work conflict)\n\n**Staff Present:**\n- Katherine Wu, Executive Director\n\n**Quorum:** Present. Seven of eight board members in attendance (87.5%), exceeding the majority requirement per Bylaws Section 4.4.\n\n---\n\n### Call to Order\n\nPresident Nakamura called the meeting to order at 5:33 PM and stated the purpose: to decide whether to accept the Morrison Foundation Community Impact Grant of $150,000 over three years, which requires a 1:1 match and specified program deliverables.\n\n---\n\n### Presentation of Grant Terms\n\nExecutive Director Wu presented the grant opportunity:\n\n**Grant Amount:** $150,000 ($50,000/year for three years)\n\n**Required Match:** $150,000 (1:1 ratio, can include in-kind)\n\n**Program Requirements:**\n1. Launch youth arts education program serving minimum 200 students annually\n2. Establish satellite programming in underserved Eastside neighborhood\n3. Hire part-time youth program coordinator\n4. Quarterly reporting to Morrison Foundation\n\n**Timeline:** Grant period January 1, 2025 - December 31, 2027. Acceptance deadline December 15, 2024.\n\n**Match Sources Identified:**\n- City Arts Commission grant (confirmed): $30,000\n- Individual donor pledges (soft commits): $45,000\n- In-kind space donation from Eastside Community Center: $36,000 value\n- Remaining gap: $39,000\n\n---\n\n### Board Discussion\n\nPresident Nakamura opened the floor for discussion.\n\n**Concerns Raised:**\n\nMember Goldberg expressed concern that the youth program requirement represents a significant expansion beyond RAC's current adult-focused programming. He questioned whether the organization has the expertise and capacity to serve youth effectively, and whether this represents mission drift from the original focus on emerging adult artists.\n\nMember Kowalski noted the $39,000 match gap and asked about contingency plans if the soft donor commitments don't materialize. He expressed discomfort with accepting obligations the organization may not be able to fund.\n\n**Responses and Supporting Views:**\n\nMember Diallo noted that the strategic plan adopted in 2023 specifically identified youth engagement as a growth area, and that this grant provides resources to pursue an existing strategic priority rather than representing mission drift.\n\nTreasurer Chen reported that reserves currently stand at $62,000, which could cover the match gap if necessary, though this would reduce the reserve ratio below the board-approved 3-month target. She recommended acceptance contingent on pursuing the identified match sources aggressively in Q1.\n\nMember Santos observed that the Eastside community has repeatedly requested programming closer to their neighborhood, and that this grant provides infrastructure to respond to that community need.\n\nExecutive Director Wu noted that the youth program coordinator position would bring needed expertise, and that the Morrison Foundation has historically been flexible with grantees who communicate proactively about challenges.\n\nVice President Okafor suggested that board members with concerns about youth programming expertise could help recruit advisors or volunteers with relevant background.\n\n---\n\n### Motion and Vote\n\nMember Diallo moved that the Board of Directors authorize the Executive Director to accept the Morrison Foundation Community Impact Grant under the terms presented, with the following conditions:\n1. The Finance Committee will provide monthly match fundraising progress reports through June 2025\n2. The Executive Director will present a youth program implementation plan at the February 2025 board meeting\n3. If the match gap is not closed by March 31, 2025, the board will hold a special meeting to assess the situation\n\nMember Santos seconded the motion.\n\n**Discussion on Motion:** Member Goldberg stated he would vote no due to capacity concerns but appreciated the conditions added. Member Kowalski stated the conditions addressed his financial concerns and he would support the motion.\n\n**Vote:** \n- In favor: Nakamura, Okafor, Chen, Santos, Diallo, Kowalski (6)\n- Opposed: Goldberg (1)\n- Abstain: (0)\n\n**Motion passed 6-1.**\n\n---\n\n### Action Items\n\n| Action | Responsible Party | Deadline |\n|--------|------------------|----------|\n| Submit grant acceptance to Morrison Foundation | K. Wu | December 13, 2024 |\n| Present youth program implementation plan | K. Wu | February 2025 meeting |\n| Schedule meeting with Eastside Community Center re: space | K. Wu | January 15, 2025 |\n| Begin match fundraising outreach | K. Wu, Finance Comm. | January 2025 |\n| Provide first match progress report | S. Chen | January 2025 meeting |\n\n---\n\n### Adjournment\n\nThere being no further business, Member Okafor moved to adjourn. Member Chen seconded. Motion passed unanimously.\n\nMeeting adjourned at 7:14 PM.\n\n---\n\n**Minutes Prepared By:** Maria Santos, Secretary\n**Date Prepared:** December 10, 2024\n\n**Minutes Approved:** _________________ \n**Date Approved:** _________________\n\n---\n\n*Attachments:*\n- *Morrison Foundation Grant Summary (3 pages)*\n- *Match Sources Analysis prepared by Treasurer Chen*\n\n*These minutes constitute the official record of this special meeting.*",
+          "annotations": [
+            {
+              "element": "Special meeting documentation",
+              "explanation": "Notes the bylaw authority for calling the special meeting, how notice was given, and the specific purpose. This is essential for special meeting legitimacy."
+            },
+            {
+              "element": "Detailed discussion summary",
+              "explanation": "For a significant decision, captures the key concerns and responses attributed to specific members. This provides context for the record and shows due diligence."
+            },
+            {
+              "element": "Complex motion with conditions",
+              "explanation": "The motion itself includes conditions that address concerns raised in discussion. Minutes record the full motion as moved and seconded."
+            },
+            {
+              "element": "Recorded dissent",
+              "explanation": "Notes that Goldberg voted no and briefly why. This protects his position in the record without being confrontational."
+            },
+            {
+              "element": "Attachments referenced",
+              "explanation": "Notes that supporting documents are attached to the official minutes, creating a complete record."
+            },
+            {
+              "element": "Formal closing elements",
+              "explanation": "Includes signature lines for approval, dates, and explicit statement that this is the official record. Appropriate for the significance of the decision."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "conversation": {
+    "system_prompt": "You are CommunityLLM, an AI assistant specialized in supporting community organizations with knowledge management, documentation, and organizational development. You help cooperatives, mutual aid networks, nonprofits, unions, and other community groups build effective practices. You are politically neutral and focus on processes and skills that work across different types of organizations. You provide practical, actionable guidance grounded in real-world community organizing experience.",
+    "background_context": "The following reference material provides foundational knowledge about meeting minutes, including principles, examples from various organization types, templates, and guidance on contextualizing minutes for different audiences and situations. Use this knowledge to provide expert assistance with meeting documentation.\n\n[SECTIONS 1-4 CONTENT WOULD BE INSERTED HERE IN PRODUCTION - approximately 8,000 tokens of foundational knowledge, examples, templates, and contextualization guidance from the sections above]",
+    "turns": [
+      {
+        "role": "user",
+        "content": "I'm the secretary for a small tenant union (about 40 members) and I've been asked to take minutes at our meetings but I've never done this before. Our meetings can get pretty heated when we're discussing actions against landlords. What should I include in the minutes and what should I leave out?"
+      },
+      {
+        "role": "assistant",
+        "content": "Congratulations on taking on the secretary role! Meeting minutes are valuable documentation for your tenant union, especially as you build power and take collective action. Here's practical guidance for your situation:\n\n## What to Always Include\n\n**The essentials:**\n- Date, time, and location\n- Who attended (first names are fine for privacy; you might keep a separate sign-in sheet with full names that isn't widely shared)\n- Decisions made (exact wording of any motions and whether they passed)\n- Action items with owners and deadlines\n- Next meeting date\n\n**For a tenant union specifically:**\n- Note quorum if your bylaws require it for decisions\n- Record vote counts for significant decisions (\"passed 24-8\" not just \"passed\")\n- Document that proper process was followed—this matters if your actions are ever challenged\n\n## What to Be Careful About in Heated Discussions\n\n**Record outcomes, not arguments:** Instead of \"Member Jones angrily accused Member Smith of being too soft on management,\" write \"Discussion covered various perspectives on the proposed escalation timeline. The membership voted to proceed with the letter campaign before considering the picket.\"\n\n**Protect your members:**\n- Don't attribute controversial statements to specific people unless necessary\n- \"Several members expressed concern about retaliation\" is safer than naming who said what\n- If discussing potential legal action, talk to your organizer or lawyer about what should be documented—some discussions are better kept off the record\n\n**For action planning:** Write decisions, not strategy details. \"Membership approved a building-wide petition campaign\" rather than tactical details that management shouldn't see if your minutes were ever obtained.\n\n## A Simple Template for You\n\n```\n[TENANT UNION NAME] - Meeting Minutes\nDate: [DATE] | Attendance: [COUNT] members\n\nDECISIONS MADE:\n- [Decision 1]\n- [Decision 2]\n\nACTION ITEMS:\n- [ ] [Task] - [Person] - Due: [Date]\n\nNEXT MEETING: [Date/Time/Location]\n\nMinutes by: [Your name]\n```\n\n## Quick Tips for Heated Meetings\n\n1. **Focus on your job:** You're documenting, not participating. If you need to speak on an issue, ask someone else to note that portion.\n\n2. **Ask for clarity in the moment:** \"Can I get the exact wording of that motion?\" or \"Who is taking the lead on that action item?\"\n\n3. **Don't try to capture everything:** It's not a transcript. You want future-you and absent members to understand what was decided and what's happening next.\n\n4. **Distribute quickly:** Send minutes within 48 hours while people remember what happened. This lets members flag any errors before the next meeting.\n\nWould you like me to provide a more detailed template specifically for tenant union meetings, or help you think through how to handle a particular type of sensitive discussion?"
+      }
+    ]
+  }
+}
